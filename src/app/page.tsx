@@ -4,6 +4,7 @@ import Subscribe from "@/components/Subscribe";
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+
 import {
   ArrowRight,
   Briefcase,
@@ -15,9 +16,23 @@ import {
   Sun,
 } from "lucide-react";
 
+type Tag = "Research" | "Product" | "Growth" | "Founder";
+type Role = {
+  title: string;
+  org: string;
+  location: string;
+  start: string;
+  end: string;
+  bullets: string[];
+  kpis?: string[];
+  tags: Tag[];
+};
+const FILTERS: ReadonlyArray<"All" | Tag> = ["All", "Research", "Product", "Growth", "Founder"];
+
 export default function Page() {
   const [dark, setDark] = useState(false);
-  const [activeTag, setActiveTag] = useState<"All" | "Research" | "Product" | "Growth" | "Founder">("All");
+  const [activeTag, setActiveTag] = useState<"All" | Tag>("All");
+  const selectedTag: Tag | null = activeTag === "All" ? null : activeTag;
 
   const projects = [
     {
@@ -67,7 +82,7 @@ export default function Page() {
     },
   ];
 
-  const roles = [
+  const roles: Role[] = [
     {
       title: "Applied AI Researcher",
       org: "Zeta Reason",
@@ -79,7 +94,7 @@ export default function Page() {
         "Piloting 0→5 MVPs with academic AI labs; prepping NeurIPS/EMNLP",
       ],
       kpis: ["1,000+ test runs", "5 pilot labs"],
-      tags: ["Research", "Product"] as const,
+      tags: ["Research", "Product"],
     },
     {
       title: "Computational Mathematics — Applied ML Researcher",
@@ -104,7 +119,7 @@ export default function Page() {
         "Churn framework across $6M+ accounts (−0.86% churn)",
       ],
       kpis: ["$1M+ growth", "$6M portfolio"],
-      tags: ["Product", "Growth"] as const,
+      tags: ["Product", "Growth"],
     },
     {
       title: "Consulting Analyst — Product Expansion",
@@ -114,7 +129,7 @@ export default function Page() {
       end: "Aug 2022",
       bullets: ["Drove 5 diligences → 1 acquisition; financial modeling & GTM"],
       kpis: ["5 diligences", "1 acquisition"],
-      tags: ["Product", "Growth"] as const,
+      tags: ["Product", "Growth"],
     },
     {
       title: "Data Scientist",
@@ -127,7 +142,7 @@ export default function Page() {
         "Reusable analytics architecture saving 1,000+ eng. hours/project",
       ],
       kpis: ["Millions req/day", "1,000+ eng. hrs saved"],
-      tags: ["Product", "Research"] as const,
+      tags: ["Product", "Research"],
     },
     {
       title: "Co-Founder & Lead Engineer",
@@ -140,18 +155,14 @@ export default function Page() {
         "Raised seed via KSUM; trained 200+ students in product & design",
       ],
       kpis: ["Seed funded", "200+ students trained"],
-      tags: ["Founder", "Product"] as const,
+      tags: ["Founder", "Product"],
     },
   ];
 
   const filteredRoles = useMemo(
-    () =>
-      activeTag === "All"
-        ? roles
-        : roles.filter((r) => r.tags.includes(activeTag)),
-    [activeTag, roles]
+    () => (selectedTag ? roles.filter((r) => r.tags.includes(selectedTag)) : roles),
+    [selectedTag, roles]
   );
-
   return (
     <div className={dark ? "dark" : ""}>
       <main className="min-h-dvh bg-[#FAFAF9] text-[#0A0A0A] dark:bg-neutral-950 dark:text-neutral-100">
@@ -342,7 +353,7 @@ export default function Page() {
             </div>
 
             <div className="mb-8 flex flex-wrap items-center gap-2">
-              {(["All", "Research", "Product", "Growth", "Founder"] as const).map((t) => (
+              {FILTERS.map((t) => (
                 <button
                   key={t}
                   onClick={() => setActiveTag(t)}
