@@ -7,13 +7,9 @@ export default function Page() {
       <div className="pause-glow pause-glow-right" aria-hidden="true" />
 
       <header className="pause-header">
-        <a className="pause-wordmark" href="/" aria-label="Ash Pillai home">
-          Ash Pillai
+        <a className="pause-wordmark" href="/" aria-label="Akshay Pillai home">
+          Akshay Pillai
         </a>
-        <span className="pause-status">
-          <span className="pause-status-dot" aria-hidden="true" />
-          Site paused
-        </span>
       </header>
 
       <section className="pause-content" aria-labelledby="pause-title">
@@ -26,11 +22,11 @@ export default function Page() {
 
         <Subscribe />
 
-        <p className="pause-signoff">— Ash</p>
+        <p className="pause-signoff">— Akshay Pillai</p>
       </section>
 
       <footer className="pause-footer">
-        <span>© {new Date().getFullYear()} Ash Pillai</span>
+        <span>© {new Date().getFullYear()} Akshay Pillai</span>
         <a href="mailto:a4santho@uwaterloo.ca">Say hello</a>
       </footer>
     </main>

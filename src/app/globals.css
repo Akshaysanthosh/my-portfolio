@@ -73,11 +73,14 @@ a {
   width: min(100% - 40px, 1160px);
   margin-inline: auto;
   align-items: center;
-  justify-content: space-between;
 }
 
 .pause-header {
   padding-block: 28px;
+}
+
+.pause-footer {
+  justify-content: space-between;
 }
 
 .pause-wordmark {
@@ -86,25 +89,6 @@ a {
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
-}
-
-.pause-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.pause-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #c38645;
-  box-shadow: 0 0 0 4px rgba(195, 134, 69, 0.13);
 }
 
 .pause-content {
