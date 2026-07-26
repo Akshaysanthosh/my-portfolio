@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
     const title = frontmatter.title ?? slug;
     const description =
       frontmatter.description ??
-      "Article by Akshay “Ash” Pillai on AI reasoning, product systems, and research.";
+      "Article by Akshay Pillai on AI reasoning, product systems, and research.";
     const images = frontmatter.image ? [frontmatter.image] : [];
     return {
       title,

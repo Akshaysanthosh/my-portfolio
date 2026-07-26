@@ -3,7 +3,7 @@ import { useForm, ValidationError } from "@formspree/react";
 import { useState } from "react";
 
 export default function Subscribe({
-  title = "Get updates from Ash",
+  title = "Get updates from Akshay Pillai",
   subtitle = "Occasional emails on AI reasoning, open-source projects, and research updates. No spam.",
   source = "blog",
 }: {
@@ -81,7 +81,7 @@ export default function Subscribe({
           {state.submitting ? "Subscribing…" : "Subscribe"}
         </button>
         <p className="text-xs text-neutral-500 dark:text-neutral-400">
-          By subscribing, you agree to receive emails from Ash.
+          By subscribing, you agree to receive emails from Akshay Pillai.
         </p>
       </div>
     </form>

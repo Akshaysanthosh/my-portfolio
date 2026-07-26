@@ -186,7 +186,7 @@ export default function Page() {
                 className="text-base font-semibold tracking-tight"
                 aria-label="Akshay Pillai home"
               >
-                Ash Pillai
+                Akshay Pillai
               </a>
             </div>
 
@@ -217,7 +217,7 @@ export default function Page() {
               Building practical AI systems & clean products.
             </h1>
             <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-7 text-slate-700 dark:text-slate-300">
-              I’m Akshay “Ash” Pillai—applied ML researcher and product-minded builder.
+              I’m Akshay Pillai—applied ML researcher and product-minded builder.
               I love working at the edge of ML research, experiments, and products — now at Waterloo, exploring reasoning and evaluation.
             </p>
 
@@ -261,7 +261,7 @@ export default function Page() {
             <div className="relative h-[320px] w-[320px] md:h-[360px] md:w-[360px]">
               <Image
                 src="/ash.jpg"
-                alt="Portrait of Akshay “Ash” Pillai"
+                alt="Portrait of Akshay Pillai"
                 fill
                 sizes="(min-width: 768px) 360px, 320px"
                 priority
