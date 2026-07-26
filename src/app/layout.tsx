@@ -3,9 +3,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Ash Pillai — Something new is taking shape",
-  description:
-    "Ash Pillai is rethinking this space. Subscribe to hear when the new site is ready.",
+  title: "Akshay Pillai — Portfolio",
+  description: "Personal site",
 };
 
 export default function RootLayout({
