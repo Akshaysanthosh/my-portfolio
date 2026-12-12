@@ -1,487 +1,344 @@
-"use client";
-import avatar from "@/public/ash.jpg";
-import Subscribe from "@/components/Subscribe";
-import { useState, useMemo } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Rss } from "lucide-react";
+import portrait from "../../public/ash.jpg";
+import classroom from "../../public/ash-classroom.jpg";
+import ProjectCard from "@/components/ProjectCard";
+import IndexList from "@/components/IndexList";
+import PostTile from "@/components/PostTile";
+import { SubscribeForm } from "@/components/Subscribe";
+import { HeroBackdrop, Waves } from "@/components/HeroArt";
+import { getPosts, getProjects } from "@/lib/content";
+import { career, principles } from "@/lib/about";
+import { site } from "@/lib/site";
 
-import {
-  ArrowRight,
-  Briefcase,
-  GraduationCap,
-  Github,
-  Linkedin,
-  Mail,
-  Moon,
-  Sun,
-} from "lucide-react";
+const AREAS = [
+  {
+    k: "01",
+    title: "Inference engines",
+    body: "Fast, memory-careful LLM inference: KV-cache forking on Apple silicon and kernel benchmarking on H200s.",
+    n: "10.3",
+    u: "GB",
+    l: "8 branches × 32K context on a MacBook",
+    proof: [
+      { t: "kvbranch", h: "/work/kvbranch" },
+      { t: "H200 Kernel Lab", h: "/work/h200-kernel-lab" },
+    ],
+  },
+  {
+    k: "02",
+    title: "Applied AI products",
+    body: "Full-stack apps people use, with retrieval, citations and LLM pipelines that stay inside a budget.",
+    n: "38,440",
+    u: "",
+    l: "job postings tracked from 361 companies",
+    proof: [
+      { t: "Absolute Memory", h: "/work/absolute-memory" },
+      { t: "RelamAi", h: "/work/relamai" },
+      { t: "Hiring Trends", h: "/work/hiring-trends" },
+    ],
+  },
+  {
+    k: "03",
+    title: "AI systems & evaluation",
+    body: "Deterministic pipelines, agent tooling and evaluation, with the statistics and caveats written down.",
+    n: "80.4",
+    u: "%",
+    l: "GCN vs 55.4% MLP, reproduced over 5 seeds",
+    proof: [
+      { t: "PagePulse", h: "/work/pagepulse" },
+      { t: "Zeta Reason", h: "/work/zeta-reason" },
+      { t: "Docs Drift Check", h: "/work/docs-drift-check" },
+    ],
+  },
+];
 
-type Tag = "Research" | "Product" | "Growth" | "Founder";
-type Role = {
-  title: string;
-  org: string;
-  location: string;
-  start: string;
-  end: string;
-  bullets: string[];
-  kpis?: string[];
-  tags: Tag[];
-};
-const FILTERS: ReadonlyArray<"All" | Tag> = ["All", "Research", "Product", "Growth", "Founder"];
+const ROLES = ["Applied AI Engineer", "AI Software Engineer", "Inference / ML Systems"];
 
-export default function Page() {
-  const [dark, setDark] = useState(false);
-  const [activeTag, setActiveTag] = useState<"All" | Tag>("All");
-  const selectedTag: Tag | null = activeTag === "All" ? null : activeTag;
+const CREDS = ["University of Waterloo", "Volaris Group", "Aislelabs", "InApp", "Infinity Lab"];
 
-  const projects = [
-    {
-      title: "Zeta Reason",
-      desc: "Open-source benchmarking platform for reasoning in LLMs.",
-      tags: ["Python", "FastAPI", "PyTorch"],
-    },
-    {
-      title: "VeilFlow",
-      desc: "Geo-mobility & satellite analytics for cities and real estate.",
-      tags: ["Geospatial", "Rasters", "Python"],
-    },
-    {
-      title: "SignalLake (Relam)",
-      desc: "B2B AI for revenue-signal intelligence & contextual analytics.",
-      tags: ["Next.js", "Supabase", "Stripe"],
-    },
-  ];
+export default function Home() {
+  const projects = getProjects();
+  const by = (s: string) => projects.find((p) => p.slug === s)!;
+  const research = projects.filter((p) => p.group === "research");
+  const posts = getPosts().slice(0, 4);
 
-  const blogPosts = [
-    {
-      slug: "ai-systems-that-reason",
-      title: "Building AI Systems That Actually Reason",
-      excerpt:
-        "Approaches to evaluating chain-of-thought reasoning and why process metrics matter.",
-      date: "Mar 2025",
-      image:
-        "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=900&fit=crop",
-    },
-    {
-      slug: "startup-to-grad-school",
-      title: "From Startup to Graduate School",
-      excerpt:
-        "Lessons moving from a funded IoT startup to applied research at Waterloo.",
-      date: "Feb 2025",
-      image:
-        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&h=900&fit=crop",
-    },
-    {
-      slug: "product-analytics-at-scale",
-      title: "Product Analytics at Scale",
-      excerpt:
-        "How we handled millions of daily requests during COVID peaks and stayed reliable.",
-      date: "Jan 2025",
-      image:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=900&fit=crop",
-    },
-  ];
-
-  const roles: Role[] = [
-    {
-      title: "Applied AI Researcher",
-      org: "Zeta Reason",
-      location: "Waterloo, Canada",
-      start: "Sep 2025",
-      end: "Present",
-      bullets: [
-        "Built open-source CoT reasoning benchmark; 1,000+ test runs",
-        "Piloting 0→5 MVPs with academic AI labs; prepping NeurIPS/EMNLP",
-      ],
-      kpis: ["1,000+ test runs", "5 pilot labs"],
-      tags: ["Research", "Product"],
-    },
-    {
-      title: "Computational Mathematics — Applied ML Researcher",
-      org: "University of Waterloo",
-      location: "Waterloo, Canada",
-      start: "Sep 2025",
-      end: "2027",
-      bullets: [
-        "Research focus: computational finance and evaluation of LLM reasoning (faithfulness, calibration, robustness)."
-      ],
-      kpis: ["i-Comp-Data Fellow"],
-      tags: ["Research"],
-    },
-    {
-      title: "Product & Customer Analyst",
-      org: "Volaris / Aislelabs (TSE: CSU)",
-      location: "Toronto, Canada",
-      start: "Nov 2022",
-      end: "Apr 2024",
-      bullets: [
-        "$1M+ revenue impact via analytics & product expansion",
-        "Churn framework across $6M+ accounts (−0.86% churn)",
-      ],
-      kpis: ["$1M+ growth", "$6M portfolio"],
-      tags: ["Product", "Growth"],
-    },
-    {
-      title: "Consulting Analyst — Product Expansion",
-      org: "Confidential ($300M org)",
-      location: "Waterloo, Canada",
-      start: "Feb 2022",
-      end: "Aug 2022",
-      bullets: ["Drove 5 diligences → 1 acquisition; financial modeling & GTM"],
-      kpis: ["5 diligences", "1 acquisition"],
-      tags: ["Product", "Growth"],
-    },
-    {
-      title: "Data Scientist",
-      org: "InApp",
-      location: "Palo Alto, USA (Remote)",
-      start: "Jul 2019",
-      end: "Dec 2021",
-      bullets: [
-        "Scaled analytics systems to millions of requests (COVID peak)",
-        "Reusable analytics architecture saving 1,000+ eng. hours/project",
-      ],
-      kpis: ["Millions req/day", "1,000+ eng. hrs saved"],
-      tags: ["Product", "Research"],
-    },
-    {
-      title: "Co-Founder & Lead Engineer",
-      org: "Infinity Lab",
-      location: "Kochi, India",
-      start: "Sep 2016",
-      end: "Mar 2019",
-      bullets: [
-        "IoT/SaaS products backed by Govt. of India, NASSCOM, IIT Delhi, MIT",
-        "Raised seed via KSUM; trained 200+ students in product & design",
-      ],
-      kpis: ["Seed funded", "200+ students trained"],
-      tags: ["Founder", "Product"],
-    },
-  ];
-
-  const filteredRoles = useMemo(
-    () => (selectedTag ? roles.filter((r) => r.tags.includes(selectedTag)) : roles),
-    [selectedTag, roles]
-  );
   return (
-    <div className={dark ? "dark" : ""}>
-      <main className="min-h-dvh bg-[#FAFAF9] text-[#0A0A0A] dark:bg-neutral-950 dark:text-neutral-100">
-        {/* Skip link */}
-        <a
-          href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 rounded-md bg-white px-3 py-2 text-sm shadow ring-2 ring-slate-700/30 dark:bg-neutral-900 dark:ring-white/30"
-        >
-          Skip to content
-        </a>
-
-        {/* Top nav */}
-        <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-[#FAFAF9]/80 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/70">
-          <nav
-            aria-label="Primary"
-            className="mx-auto grid w-full max-w-[1160px] grid-cols-12 items-center gap-4 px-4 py-3 md:px-6"
-          >
-            <div className="col-span-8 md:col-span-3">
-              <a
-                href="/"
-                className="text-base font-semibold tracking-tight"
-                aria-label="Akshay Pillai home"
-              >
-                Akshay Pillai
-              </a>
-            </div>
-
-            <ul className="col-span-12 hidden justify-center gap-6 text-sm text-slate-700 md:col-span-7 md:flex dark:text-slate-300">
-              <li><a className="hover:text-slate-900 dark:hover:text-white" href="#work">Work</a></li>
-              <li><a className="hover:text-slate-900 dark:hover:text-white" href="/blog">Blog</a></li>
-              <li><a className="hover:text-slate-900 dark:hover:text-white" href="#career">Career</a></li>
-              <li><a className="hover:text-slate-900 dark:hover:text-white" href="#contact">Contact</a></li>
-            </ul>
-
-            <div className="col-span-4 flex items-center justify-end gap-2 md:col-span-2">
-              <button
-                type="button"
-                aria-label="Toggle dark mode"
-                onClick={() => setDark((v) => !v)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-stone-200 bg-white text-slate-700 shadow-sm transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-700/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF9] dark:border-neutral-800 dark:bg-neutral-900 dark:text-slate-100 dark:hover:bg-neutral-800 dark:focus-visible:ring-white/30 dark:focus-visible:ring-offset-neutral-950"
-              >
-                {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </button>
-            </div>
-          </nav>
-        </header>
-
-        {/* Hero */}
-        <section id="content" className="mx-auto grid w-full max-w-[1160px] grid-cols-12 items-center gap-y-12 px-4 pb-20 pt-12 md:gap-x-8 md:px-6 md:pb-28 md:pt-16">
-          <div className="col-span-12 md:col-span-7">
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-              Building practical AI systems & clean products.
+    <>
+      <section className="hero">
+        <HeroBackdrop />
+        <div className="page hero-grid">
+          <div>
+            <span className="status-pill">
+              <span className="dot" aria-hidden /> Open to new roles · Waterloo, Toronto or remote
+            </span>
+            <h1>
+              I build AI systems, <mark className="hl">inference engines</mark> and <span className="it">applied AI products.</span>
             </h1>
-            <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-7 text-slate-700 dark:text-slate-300">
-              I’m Akshay Pillai—applied ML researcher and product-minded builder.
-              I love working at the edge of ML research, experiments, and products — now at Waterloo, exploring reasoning and evaluation.
+            <p className="lede">
+              I&rsquo;m Akshay Pillai, an AI engineer who works from the GPU up to the product: <b>fast local inference</b>,{" "}
+              <b>evaluation and agent tooling</b>, and <b>full-stack AI apps</b> people actually use. Every project ships
+              with its code, its benchmarks and its known limits.
             </p>
-
-            {/* Hero section form */}
-            <form
-              action="https://formspree.io/f/mzzjdjbz"
-              method="POST"
-              className="mt-8 flex w-full max-w-xl gap-2 rounded-lg border border-stone-200 bg-white p-2 shadow-sm ring-1 ring-black/5 transition focus-within:ring-2 focus-within:ring-slate-700/30 dark:border-neutral-800 dark:bg-neutral-900 dark:ring-white/10 dark:focus-within:ring-white/30"
-            >
-              <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
-              <input type="hidden" name="source" value="homepage-hero" />
-              <label htmlFor="email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                placeholder="Your email"
-                className="flex-1 rounded-md border-none bg-transparent px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none dark:bg-transparent dark:text-slate-100 dark:placeholder:text-slate-500"
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-base font-medium text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-700/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF9] dark:bg-slate-200 dark:text-neutral-900 dark:hover:bg-slate-300 dark:focus-visible:ring-white/40 dark:focus-visible:ring-offset-neutral-950"
-              >
-                Subscribe
-              </button>
-            </form>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-              No spam, ever. Occasional notes on AI, research, and product. Unsubscribe anytime.
-            </p>
-
-            <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">
-              Waterloo · Zeta Reason · i-Comp-Data Fellow
-            </p>
+            <div className="roles">
+              <span className="label">Looking for</span>
+              {ROLES.map((r) => (
+                <span key={r} className="role-chip">
+                  {r}
+                </span>
+              ))}
+            </div>
+            <div className="hero-actions">
+              <Link href="/work" className="btn">
+                See the work <ArrowRight className="arrow" size={15} strokeWidth={1.75} />
+              </Link>
+              <a href={`mailto:${site.email}`} className="btn ghost">
+                Get in touch
+              </a>
+              <Link href="/blog" className="btn ghost">
+                Read the writing
+              </Link>
+            </div>
+            <div className="link-pills">
+              <span className="label">Find me on</span>
+              <a href={site.github} className="pill">
+                <span className="ic gh"><Github size={12} strokeWidth={2} /></span>GitHub
+              </a>
+              <a href={site.linkedin} className="pill">
+                <span className="ic li"><Linkedin size={12} strokeWidth={2} /></span>LinkedIn
+              </a>
+              <a href={`mailto:${site.email}`} className="pill">
+                <span className="ic em"><Mail size={12} strokeWidth={2} /></span>Email
+              </a>
+              <a href="/rss.xml" className="pill">
+                <span className="ic rs"><Rss size={12} strokeWidth={2} /></span>RSS
+              </a>
+            </div>
           </div>
-
-          <div className="col-span-12 md:col-span-5 md:justify-self-end">
-            <div className="relative h-[320px] w-[320px] md:h-[360px] md:w-[360px]">
+          <figure className="hero-photo">
+            <span className="hero-photo-block" aria-hidden />
+            <span className="hero-photo-frame">
               <Image
-                src="/ash.jpg"
-                alt="Portrait of Akshay Pillai"
-                fill
-                sizes="(min-width: 768px) 360px, 320px"
+                src={classroom}
+                alt="Akshay Pillai in front of a chalkboard of machine-learning equations"
                 priority
-                className="rounded-full object-cover ring-1 ring-stone-300 dark:ring-neutral-700 shadow"
+                sizes="(max-width: 880px) 88vw, 460px"
+                placeholder="blur"
               />
-            </div>
-          </div>
-        </section>
+            </span>
+          </figure>
+        </div>
+      </section>
 
-        {/* Selected Work / Projects */}
-        <section id="work" className="border-t border-stone-200/70 py-20 dark:border-neutral-800">
-          <div className="mx-auto w-full max-w-[1160px] px-4 md:px-6">
-            <div className="mb-8 flex items-center justify-between">
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Selected Work</h2>
-              <a href="#" className="inline-flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-                View all <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {projects.map((p) => (
-                <div
-                  key={p.title}
-                  className="rounded-lg border border-stone-200 bg-white p-6 shadow-sm transition hover:shadow dark:border-neutral-800 dark:bg-neutral-900"
-                >
-                  <h3 className="text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">{p.desc}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
-                      <span key={t} className="rounded-md border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-slate-200">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Blog */}
-        <section id="blog" className="py-20">
-          <div className="mx-auto w-full max-w-[1160px] px-4 md:px-6">
-            <div className="mb-8 flex items-center justify-between">
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Latest Posts</h2>
-              <a href="/blog" className="inline-flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-                View all <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {blogPosts.map((post) => (
-                <Link
-                  href={`/blog/${post.slug}`}
-                  key={post.title}
-                  className="group overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow dark:border-neutral-800 dark:bg-neutral-900"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-stone-100 dark:bg-neutral-800">
-                    {/* Using <img> to avoid remote image config; swap to next/image after adding domains */}
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      {post.date}
-                    </div>
-                    <h3 className="mt-1 text-base font-semibold leading-6 group-hover:text-slate-900 dark:group-hover:text-white">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Career */}
-        <section id="career" className="border-t border-stone-200/70 py-20 dark:border-neutral-800">
-          <div className="mx-auto w-full max-w-[1160px] px-4 md:px-6">
-            <div className="mb-6 flex items-center gap-2">
-              <Briefcase className="h-5 w-5 text-slate-700 dark:text-slate-300" />
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Career</h2>
-            </div>
-
-            <div className="mb-8 flex flex-wrap items-center gap-2">
-              {FILTERS.map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setActiveTag(t)}
-                  className={`h-9 rounded-md px-4 text-sm font-medium transition ${
-                    activeTag === t
-                      ? "bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-200 dark:text-neutral-900 dark:hover:bg-slate-300"
-                      : "border border-stone-200 bg-white text-slate-700 hover:bg-stone-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-slate-200 dark:hover:bg-neutral-800"
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-5">
-              {filteredRoles.map((r) => (
-                <div
-                  key={r.title + r.start}
-                  className="rounded-lg border border-stone-200 bg-white p-6 shadow-sm transition hover:shadow dark:border-neutral-800 dark:bg-neutral-900"
-                >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 className="text-lg font-semibold">{r.title}</h3>
-                    <span className="text-slate-600 dark:text-slate-300">· {r.org}</span>
-                  </div>
-                  <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    {r.location} • {r.start} — {r.end}
-                  </div>
-                  <ul className="mt-3 space-y-2">
-                    {r.bullets.map((b, i) => (
-                      <li key={i} className="pl-4 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                        <span className="mr-2 align-middle text-slate-400">•</span>
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                  {r.kpis?.length ? (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {r.kpis.map((k) => (
-                        <span
-                          key={k}
-                          className="rounded-md border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-slate-200"
-                        >
-                          {k}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Education */}
-        <section className="py-20">
-          <div className="mx-auto w-full max-w-[1160px] px-4 md:px-6">
-            <div className="mb-6 flex items-center gap-2">
-              <GraduationCap className="h-5 w-5 text-slate-700 dark:text-slate-300" />
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Education</h2>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
-                <h3 className="text-base font-semibold">
-                  University of Waterloo — Master of Mathematics, Computational Mathematics
-                </h3>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  2025 — 2027 · Applied ML, reasoning evaluation, scientific computing · i-Comp-Data Fellow
-                </p>
+      <div className="page">
+        <div className="areas">
+          {AREAS.map((a) => (
+            <div key={a.k} className="area">
+              <div className="area-top">
+                <span className="area-dot" aria-hidden />
+                <span className="label">
+                  {a.k} · {a.title}
+                </span>
               </div>
-              <div className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
-                <h3 className="text-base font-semibold">
-                  APJ Abdul Kalam Technological University — B.Eng., Electronics & Communication
-                </h3>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  2015 — 2019 · Christy Memorial Award (1/700) · Hackathon wins (MIT, IITs) · Led university incubator
-                </p>
+              <div className="n">
+                {a.n}
+                {a.u ? <small>{a.u}</small> : null}
+              </div>
+              <div className="l">{a.l}</div>
+              <p>{a.body}</p>
+              <div className="proof">
+                {a.proof.map((p) => (
+                  <Link key={p.h} href={p.h}>
+                    {p.t}
+                  </Link>
+                ))}
               </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
 
-        {/* Contact */}
-        <section id="contact" className="border-t border-stone-200/70 py-20 dark:border-neutral-800">
-          <div className="mx-auto w-full max-w-[1160px] px-4 text-center md:px-6">
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Get in Touch</h2>
-            <p className="mx-auto mt-2 max-w-[60ch] text-slate-700 dark:text-slate-300">
-              Interested in collaborating or want to chat about AI & math?
-            </p>
+        <div className="creds">
+          <span className="label">Background</span>
+          {CREDS.map((c) => (
+            <span key={c} className="c">
+              {c}
+            </span>
+          ))}
+        </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="mailto:ash.pillai@uwaterloo.ca"
-                className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-700/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF9] dark:bg-slate-200 dark:text-neutral-900 dark:hover:bg-slate-300 dark:focus-visible:ring-white/40 dark:focus-visible:ring-offset-neutral-950"
-              >
-                <Mail className="h-4 w-4" />
-                a4santho@uwaterloo.ca
-              </a>
-              <a
-                href="https://github.com/ashpillai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-stone-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-slate-200 dark:hover:bg-neutral-800"
-              >
-                <Github className="h-4 w-4" />
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/akshay-santhosh/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-stone-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-slate-200 dark:hover:bg-neutral-800"
-              >
-                <Linkedin className="h-4 w-4" />
-                LinkedIn
-              </a>
+        {/* 01 Building */}
+        <section className="section tone-build" id="building">
+          <div className="section-head reveal">
+            <div>
+              <span className="label">01 · Building</span>
+              <h2>
+                Products, <span className="it">shipped</span>
+              </h2>
+              <p>Things people can use today, from a pip-installable library to hosted apps.</p>
             </div>
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Would love to chat about AI/Building products/Data experients, Send me a email and lets plan a call.</p>
+            <Link href="/work" className="more">
+              All work <ArrowRight size={14} strokeWidth={1.75} />
+            </Link>
+          </div>
+          <div className="cards">
+            <ProjectCard p={by("kvbranch")} size="feature" />
+            <ProjectCard p={by("absolute-memory")} size="wide" />
+            <ProjectCard p={by("relamai")} size="wide" />
+            <ProjectCard p={by("hiring-trends")} />
+            <ProjectCard p={by("torontorent")} />
+            <ProjectCard p={by("pagepulse")} />
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="border-t border-stone-200/70 py-10 text-sm text-slate-500 dark:border-neutral-800 dark:text-slate-400">
-          <div className="mx-auto w-full max-w-[1160px] px-4 md:px-6">
-            © {new Date().getFullYear()} Akshay Pillai — Built with Next.js & Tailwind
+        {/* 02 Research */}
+        <section className="section band tone-research" id="research">
+          <div className="section-head reveal">
+            <div>
+              <span className="label">02 · Research &amp; systems</span>
+              <h2>
+                Measured, <span className="it">not claimed</span>
+              </h2>
+              <p>Kernels, evaluation and reproductions, each with the statistics and the caveats.</p>
+            </div>
           </div>
-        </footer>
-      </main>
-    </div>
+          <div className="cards" style={{ marginBottom: 16 }}>
+            <ProjectCard p={by("h200-kernel-lab")} size="wide" />
+            <ProjectCard p={by("gcn-reproducibility")} size="wide" />
+          </div>
+          <IndexList projects={research.filter((p) => !["h200-kernel-lab", "gcn-reproducibility"].includes(p.slug))} start={3} />
+        </section>
+
+        {/* 03 Writing */}
+        <section className="section" id="writing">
+          <div className="section-head reveal">
+            <div>
+              <span className="label">03 · Writing</span>
+              <h2>
+                Notes from the <span className="it">workbench</span>
+              </h2>
+            </div>
+            <Link href="/blog" className="more">
+              All writing <ArrowRight size={14} strokeWidth={1.75} />
+            </Link>
+          </div>
+          <div className="post-tiles">
+            {posts.map((p) => (
+              <PostTile key={p.slug} p={p} />
+            ))}
+          </div>
+        </section>
+
+        {/* 04 About */}
+        <section className="section band" id="about">
+          <div className="about reveal">
+            <div className="about-art">
+              <div className="about-block" aria-hidden />
+              <figure className="about-photo">
+                <Image src={portrait} alt="Akshay Pillai" sizes="(max-width: 880px) 70vw, 360px" placeholder="blur" />
+              </figure>
+              <div className="about-badge">
+                <b>10 yrs</b>
+                <span>founder → analyst → researcher</span>
+              </div>
+            </div>
+            <div className="about-txt">
+              <span className="label">04 · About</span>
+              <h2>
+                From a startup in Kochi to <span className="it">AI research at Waterloo</span>
+              </h2>
+              <p>
+                I co-founded <b>Infinity Lab</b>, a seed-funded IoT and SaaS company, then spent years turning product data
+                into decisions at <b>InApp</b> and <b>Volaris / Aislelabs</b>. Now I study applied ML at the{" "}
+                <b>University of Waterloo</b>, where my research looks at how LLMs reason, not just what they answer.
+              </p>
+              <p>
+                What ties it together: I like taking a fuzzy idea to something <i>measured</i> and <i>shipped</i>, whether
+                that&rsquo;s an inference engine that fits on a laptop, an app people open every day, or a benchmark with
+                its caveats written down.
+              </p>
+              <Link href="/now" className="about-link">
+                What I&rsquo;m working on now <ArrowRight size={14} strokeWidth={1.75} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 05 Principles */}
+        <section className="section" id="principles">
+          <div className="section-head reveal">
+            <div>
+              <span className="label">05 · How I work</span>
+              <h2>
+                Four rules I <span className="it">build by</span>
+              </h2>
+            </div>
+          </div>
+          <div className="principles reveal">
+            {principles.map((p, i) => (
+              <div className="principle" key={p.title}>
+                <span className="k">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 06 Background */}
+        <section className="section band" id="background">
+          <div className="section-head reveal">
+            <div>
+              <span className="label">06 · Background</span>
+              <h2>
+                Founder, analyst, <span className="it">researcher</span>
+              </h2>
+              <p>Ten years across a seed-funded startup, product analytics at scale, and applied ML research.</p>
+            </div>
+          </div>
+          <div className="timeline">
+            {career.map((c) => (
+              <div className="tl-row reveal" key={c.role + c.org}>
+                <span className="meta">{c.when}</span>
+                <span>
+                  <span className="role">{c.role}</span>
+                  <span className="org">{c.org}</span>
+                </span>
+                <span className="note">{c.note}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+      </div>
+
+      {/* CTA: full-width band */}
+      <section className="cta-band" id="contact">
+        <Waves className="band-waves" />
+        <div className="page cta-inner reveal">
+          <div>
+            <span className="label">Contact</span>
+            <h2>
+              Hiring for applied AI, AI engineering or inference? <span className="it">Let&rsquo;s talk.</span>
+            </h2>
+            <p>I&rsquo;m looking for Applied AI, AI Software Engineering and Inference / ML Systems roles. I reply to every email.</p>
+            <SubscribeForm source="home" />
+          </div>
+          <div className="cta-links">
+            <a href={`mailto:${site.email}`}>
+              Email <span className="mono">{site.email}</span>
+            </a>
+            <a href={site.github}>
+              GitHub <ArrowUpRight size={16} strokeWidth={1.75} />
+            </a>
+            <a href={site.linkedin}>
+              LinkedIn <ArrowUpRight size={16} strokeWidth={1.75} />
+            </a>
+            <a href="/rss.xml">
+              RSS <ArrowUpRight size={16} strokeWidth={1.75} />
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

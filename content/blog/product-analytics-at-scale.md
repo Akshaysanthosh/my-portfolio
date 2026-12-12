@@ -1,8 +1,7 @@
 ---
 title: "Product Analytics at Scale"
 slug: "product-analytics-at-scale"
-date: "Jan 2025"
-image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&h=900&fit=crop"
+date: "2025-01-01"
 description: "Lessons from building large-scale analytics systems during peak traffic — where reliability, clarity, and measurement define impact."
 ---
 

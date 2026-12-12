@@ -1,9 +1,8 @@
 ---
 title: "Building AI Systems That Actually Reason"
 slug: "ai-systems-that-reason"
-date: "Mar 2025"
-image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1600&h=900&fit=crop"
-description: "Most benchmarks stop at final-answer accuracy. Zeta Reason explores how to evaluate *process* — not just answers — across reasoning models."
+date: "2025-03-01"
+description: "Most benchmarks stop at final-answer accuracy. Zeta Reason explores how to evaluate process — not just answers — across reasoning models."
 ---
 
 Most AI benchmarks stop at final-answer accuracy. But the path matters as much as the destination. When a model “reasons,” every intermediate step is a decision—and if we can’t see or evaluate those steps, we can’t trust the conclusion.  
@@ -15,7 +14,7 @@ Most LLMs can reach correct answers for the wrong reasons. A model may parrot a 
 When this happens in low-stakes tasks, it’s noise. In high-stakes domains—where human trust and safety matter—it’s a blind spot.
 
 Traditional accuracy metrics don’t tell you **why** a model failed. They collapse an entire reasoning path into a single binary score.  
-Zeta Reason brings the *process* into view.
+Zeta Reason brings the process into view.
 
 ### The Metrics That Matter
 We built metrics that reflect reasoning quality:
